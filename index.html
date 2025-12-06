@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Speech-to-Text Pad</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <header class="app-header">
+            <div class="title-block">
+                <h1>🎙 Speech-to-Text Pad <span class="title-badge">Web SpeechRecognition API</span></h1>
+                <p class="subtitle">Click the mic, speak naturally, edit if needed, and save your note below.</p>
+            </div>
+            <div class="status">
+                <div class="status-pill">
+                    <div id="status-indicator" class="indicator"></div>
+                    <span id="status-text">Idle · Not listening</span>
+                </div>
+                <div id="support-msg" class="support-msg"></div>
+            </div>
+        </header>
+
+        <section class="pad">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title"><span class="emoji">📝</span><span>Live Transcript</span></div>
+                        <p class="hint">Start speaking and watch your words appear here in real time.</p>
+                    </div>
+                    <span class="chip">Language: English</span>
+                </div>
+                <textarea id="note-text" placeholder="Your words will appear here..."></textarea>
+                <div class="controls">
+                    <button id="start-btn" class="btn-primary"><span>🎤</span><span>Start Listening</span></button>
+                    <button id="stop-btn" class="btn-danger" disabled><span class="dot"></span><span>Stop</span></button>
+                    <button id="clear-btn">🧹 Clear</button>
+                    <button id="save-btn" class="btn-save"><span class="icon">💾</span><span>Save Note</span></button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title"><span class="emoji">📚</span><span>Saved Notes</span></div>
+                        <p class="hint">Every time you click “Save Note”, it will show up here.</p>
+                    </div>
+                    <span class="chip" id="note-count-chip">0 notes</span>
+                </div>
+                <div id="notes-list" class="notes-list">
+                    <div class="empty-state">No notes yet. Dictate something and hit “Save Note” to get started.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
